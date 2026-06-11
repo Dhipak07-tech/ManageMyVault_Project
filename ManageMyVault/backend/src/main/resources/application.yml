@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: ManageMyVault
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/managemyvault?options=-c%20timezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:vault_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:vault_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    clean-on-validation-error: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      password: ${REDIS_PASSWORD:vault_redis_pass}
+  quartz:
+    job-store-type: memory
+    properties:
+      org:
+        quartz:
+          threadPool:
+            threadCount: 5
+
+vault:
+  jwt:
+    secret: ${JWT_SECRET:9a4f2c8d3b7a1e6f45c8a0b3f267d8b1d4e6f3c8a9d2b5f8e3a9c8b5f6v8a3d9}
+    expiration-ms: 28800000 # 8 hours
+    refresh-expiration-ms: 2592000000 # 30 days
+  encryption:
+    key: ${ENCRYPTION_KEY:0123456789abcdef0123456789abcdef}
+    master-key: ${VAULT_MASTER_KEY:YmFzZTY0LWVuY29kZWQtbWFzdGVyLWtleS10aGF0LW11c3QtYmUtYXQtbGVhc3QtMzItYnl0ZXM=}
+  storage:
+    minio:
+      url: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: vault_minio
+      secret-key: vault_minio_pass
+      bucket: vault-assets
+  opensearch:
+    host: ${OPENSEARCH_HOST:localhost}
+    port: ${OPENSEARCH_PORT:9200}
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.managemyvault: DEBUG
+    org.springframework.security: INFO
